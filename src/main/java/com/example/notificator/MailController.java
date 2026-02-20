@@ -17,8 +17,9 @@ public class MailController {
 
     @GetMapping("/send")
     public String sendMyMail() {
+        String toAddress = emailService.getFromEmail();
         emailService.sendSimpleEmail(
-                "my_mail@ukr.net",
+                toAddress,
                 "Привіт від Spring Boot!",
                 "Це тестовий лист, надісланий через Ukr.net SMTP"
         );

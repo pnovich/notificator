@@ -10,6 +10,10 @@ public class EmailService {
 
     private final JavaMailSender mailSender;
 
+    public String getFromEmail() {
+        return fromEmail;
+    }
+
     @Value("${spring.mail.username}")
     private String fromEmail;
 
@@ -20,7 +24,7 @@ public class EmailService {
     public void sendSimpleEmail(String toAddress, String subject, String message) {
         SimpleMailMessage mailMessage = new SimpleMailMessage();
 
-        mailMessage.setFrom(fromEmail); // ваша адреса pppp_84@ukr.net
+        mailMessage.setFrom(fromEmail);
         mailMessage.setTo(toAddress);
         mailMessage.setSubject(subject);
         mailMessage.setText(message);
